@@ -1,0 +1,267 @@
+[
+  {
+    "error": null,
+    "now": 1798149519,
+    "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ",
+    "accounts": [
+      "GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O",
+      "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT",
+      "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA",
+      "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"
+    ],
+    "receipts": [
+      {
+        "action": "Fund accounts",
+        "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953",
+        "ledger": 6425170
+      },
+      {
+        "action": "Upload Wasm",
+        "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4",
+        "ledger": 6425171
+      },
+      {
+        "action": "Lock 1,000",
+        "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745",
+        "ledger": 6425172
+      }
+    ],
+    "rejected": false,
+    "state": {
+      "balances": [
+        200,
+        1200,
+        1200,
+        1200,
+        1000
+      ],
+      "stakes": [
+        1000,
+        0,
+        0
+      ],
+      "paid": 0,
+      "revision": 0,
+      "end": 1798149619,
+      "ledger": 6425172
+    }
+  },
+  {
+    "error": null,
+    "now": 1798149519,
+    "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ",
+    "accounts": [
+      "GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O",
+      "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT",
+      "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA",
+      "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"
+    ],
+    "receipts": [
+      {
+        "action": "Fund accounts",
+        "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953",
+        "ledger": 6425170
+      },
+      {
+        "action": "Upload Wasm",
+        "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4",
+        "ledger": 6425171
+      },
+      {
+        "action": "Lock 1,000",
+        "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745",
+        "ledger": 6425172
+      }
+    ],
+    "rejected": true,
+    "state": {
+      "balances": [
+        200,
+        1200,
+        1200,
+        1200,
+        1000
+      ],
+      "stakes": [
+        1000,
+        0,
+        0
+      ],
+      "paid": 0,
+      "revision": 0,
+      "end": 1798149619,
+      "ledger": 6425172
+    }
+  },
+  {
+    "error": null,
+    "now": 1798149529,
+    "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ",
+    "accounts": [
+      "GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O",
+      "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT",
+      "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA",
+      "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"
+    ],
+    "receipts": [
+      {
+        "action": "Fund accounts",
+        "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953",
+        "ledger": 6425170
+      },
+      {
+        "action": "Upload Wasm",
+        "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4",
+        "ledger": 6425171
+      },
+      {
+        "action": "Lock 1,000",
+        "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745",
+        "ledger": 6425172
+      },
+      {
+        "action": "B replaces 600",
+        "hash": "fea45bf86fc33706b65029d59f185deb09e5efa20bb018a5cb97c6b5b1af0032",
+        "ledger": 6425174
+      }
+    ],
+    "rejected": true,
+    "state": {
+      "balances": [
+        800,
+        600,
+        1200,
+        1200,
+        1000
+      ],
+      "stakes": [
+        400,
+        600,
+        0
+      ],
+      "paid": 0,
+      "revision": 1,
+      "end": 1798149619,
+      "ledger": 6425174
+    }
+  },
+  {
+    "error": null,
+    "now": 1798149534,
+    "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ",
+    "accounts": [
+      "GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O",
+      "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT",
+      "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA",
+      "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"
+    ],
+    "receipts": [
+      {
+        "action": "Fund accounts",
+        "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953",
+        "ledger": 6425170
+      },
+      {
+        "action": "Upload Wasm",
+        "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4",
+        "ledger": 6425171
+      },
+      {
+        "action": "Lock 1,000",
+        "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745",
+        "ledger": 6425172
+      },
+      {
+        "action": "B replaces 600",
+        "hash": "fea45bf86fc33706b65029d59f185deb09e5efa20bb018a5cb97c6b5b1af0032",
+        "ledger": 6425174
+      },
+      {
+        "action": "C replaces 400",
+        "hash": "32777a316b1b1ad5abf86c49fb744c6143f7336c9aa0d054f7ae69f2cbc50bc5",
+        "ledger": 6425175
+      }
+    ],
+    "rejected": true,
+    "state": {
+      "balances": [
+        1200,
+        600,
+        800,
+        1200,
+        1000
+      ],
+      "stakes": [
+        0,
+        600,
+        400
+      ],
+      "paid": 0,
+      "revision": 2,
+      "end": 1798149619,
+      "ledger": 6425175
+    }
+  },
+  {
+    "error": null,
+    "now": 1798149624,
+    "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ",
+    "accounts": [
+      "GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O",
+      "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT",
+      "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA",
+      "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"
+    ],
+    "receipts": [
+      {
+        "action": "Fund accounts",
+        "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953",
+        "ledger": 6425170
+      },
+      {
+        "action": "Upload Wasm",
+        "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4",
+        "ledger": 6425171
+      },
+      {
+        "action": "Lock 1,000",
+        "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745",
+        "ledger": 6425172
+      },
+      {
+        "action": "B replaces 600",
+        "hash": "fea45bf86fc33706b65029d59f185deb09e5efa20bb018a5cb97c6b5b1af0032",
+        "ledger": 6425174
+      },
+      {
+        "action": "C replaces 400",
+        "hash": "32777a316b1b1ad5abf86c49fb744c6143f7336c9aa0d054f7ae69f2cbc50bc5",
+        "ledger": 6425175
+      },
+      {
+        "action": "Claim",
+        "hash": "1b9e37a5b007b43056c332621795afaec8078e43fd08b1d49f094c8bd37b7fd3",
+        "ledger": 6425193
+      }
+    ],
+    "rejected": true,
+    "state": {
+      "balances": [
+        1200,
+        600,
+        800,
+        2200,
+        0
+      ],
+      "stakes": [
+        0,
+        0,
+        0
+      ],
+      "paid": 1000,
+      "revision": 3,
+      "end": 1798149619,
+      "ledger": 6425193
+    }
+  }
+]
