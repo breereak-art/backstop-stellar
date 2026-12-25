@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BACKSTOP 2.0 • Collapse Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f5ef;color:#132e28;font:16px/1.45 system-ui,sans-serif;max-width:1140px;padding:0 4% 40px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #ccd6cc;font-weight:850;letter-spacing:-.04em;font-size:21px}
+.logo{display:inline-block;background:repeating-linear-gradient(90deg,#13755b 0 6px,transparent 6px 9px);width:25px;height:20px;transform:skew(-18deg);vertical-align:middle;margin-right:10px}
+small,label,footer,.badge{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.badge{color:#196348;background:#dcebdd;padding:6px 12px;border-radius:20px}
+h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.065em;margin:28px 0 0;line-height:1.1}
+p{margin:10px 0 22px;color:#496059}
+button,a{font:inherit;color:inherit;cursor:pointer;font-weight:650}
+button{border:0;border-radius:10px;padding:12px 16px;background:transparent;font-size:14px}
+button:hover{box-shadow:inset 0 0 0 2px #629886}
+button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #00251812}
+nav{justify-content:start;background:#e4e8de;padding:4px;width:fit-content;border-radius:13px;gap:2px}
+main{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:16px 0}
+article,section{padding:26px;border-radius:20px;background:white;border:1px solid #dce2da;min-width:0}
+article{background:#0d352e;color:white;display:flex;flex-direction:column;justify-content:space-between}
+article small{color:#b3cdc5}
+strong{font-size:clamp(42px,6vw,75px);letter-spacing:-.065em;font-weight:600}
+#bar{display:flex;height:68px;border-radius:10px;overflow:hidden;margin:10px 0;background:#164b40}
+#bar i{transition:width .4s;box-shadow:inset 0 0 0 1px #143e331a;background-image:repeating-linear-gradient(115deg,transparent 0 8px,#143e3314 8px 10px)}
+#key{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
+#metrics{margin-top:24px;padding-top:18px;border-top:1px solid #42625a;display:flex;justify-content:space-between}
+#metrics b{display:block;font-size:23px}
+h2{letter-spacing:-.04em;font-size:25px;margin:12px 0 0}
+#story{display:flex;flex-direction:column}
+#story p{min-height:76px;font-size:15px}
+#next{background:#c5f56b;flex:1}
+#actions{margin-top:auto}
+#steps{display:flex;gap:6px;margin-bottom:14px}
+#steps button{background:#e2e7de;flex:1;padding:4px}
+#steps .on{background:#138567}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 0;border-bottom:1px solid #ebeee8}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:#65786f}
+footer{padding:16px 0;color:#44695d;flex-wrap:wrap}
+details{font-size:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:740px){main{grid-template-columns:1fr}article,section{padding:18px}header{font-size:17px}.badge,small{font-size:10px}button{padding:11px;font-size:13px}#bar{height:42px}#metrics b{font-size:20px}#story p{min-height:0}#metrics{margin-top:15px}}
+</style>
+<style>
+#list{overflow-wrap:anywhere;font:13px/1.6 monospace}
+#list div{padding:9px 0;border-bottom:1px solid #dde4dc}
+#next:disabled{opacity:.65;cursor:wait}
+#activity{font-size:14px;color:#765516}
+summary{margin:12px 0}
+article{min-height:245px}
+#bar{align-items:center;padding:12px;font-size:17px;font-weight:600}
+#bar i{height:100%;display:grid;place-items:center;color:#103328;font-style:normal}
+</style>
+<header><div><i class="logo"></i>BACKSTOP <small>2.0</small></div><span class="badge">● Live · Stellar testnet</span></header>
+<h1>The scholarship that survives a sponsor swap.</h1>
+<p>Keep a tuition grant covered as sponsors change. One local runner signs for four disposable accounts. Test XLM only.</p>
+<div class="row"><a href="/index.html">No-wallet replay · 24 Dec 2026 ↗</a><button id="sync" disabled>↻ Read chain</button></div>
+<main>
+<article><div class="row"><small>Paid + secured · test XLM</small><small id="verified">No lock yet</small></div>
+<strong id="total">—</strong><div id="bar">Awaiting collateral</div>
+<div id="metrics"></div></article>
+<section id="story" aria-live="polite">
+<small id="clock">Disposable session</small><h2 id="title">Fund a new grant</h2>
+<p id="copy">Friendbot funds a fee account. A locks 1,000 test XLM with the student's consent. Complete both swaps within 105 seconds of deployment.</p>
+<button id="next" disabled>Create & lock 1,000 →</button>
+<div id="activity"></div>
+</section></main>
+<section><div class="row"><b>On-chain balances</b><small id="revision">Test XLM</small></div>
+<table><thead><tr><th>Account</th><th>Wallet</th><th>Locked</th><th>Δ wallet</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Contract and public accounts</summary><div id="ids"></div></details>
+</section>
+<section style="margin-top:14px"><b>Transaction receipts</b><div id="list">Confirmed hashes will appear here.</div></section>
+<footer>Testnet only · No real funds · Stop the server to discard keys</footer>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+let busy=false,action='create',waiting=false
+function show(d){
+const t=d.state,has=t.balances, pending=d.receipts.some(r=>!r.ledger)
+$('ids').innerHTML=['Contract','Sponsor A','Sponsor B','Sponsor C','Student'].map((k,i)=>k+' · '+[d.contract||'Pending',...d.accounts][i]).join('<br>')
+if(d.receipts.length)$('list').innerHTML=d.receipts.map(r=>'<div>'+r.action+' · '+(r.ledger?'Confirmed in ledger '+r.ledger:'Unconfirmed')+'<br><a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/'+r.hash+'">'+r.hash+' ↗</a></div>').join('')
+$('sync').disabled=!d.contract
+waiting=false
+if(!has){
+ $('next').disabled=!!d.receipts.length
+ if(d.receipts.length)$('activity').textContent='Setup incomplete. Read chain if available or restart the runner for a new session.'
+ return
+}
+const v=t.balances[4],r=t.revision,remaining=d.now===null?null:t.end-d.now
+$('total').textContent=fmt(v+t.paid)
+$('verified').textContent=v?'✓ Fully covered':'✓ Settled'
+$('bar').replaceChildren()
+;[...t.stakes,t.paid].forEach((n,i)=>{
+ if(!n)return
+ const block=document.createElement('i')
+ block.style.width=n/10+'%'
+ block.style.backgroundColor=['#c5f56b','#6adcc9','#bdb0ff','#ffc878'][i]
+ block.textContent=['A','B','C','Paid'][i]+' '+fmt(n)
+ $('bar').append(block)
+})
+$('metrics').innerHTML=[['Escrow',v],['Paid',t.paid],['Still due',1000-t.paid]].map(([k,n])=>'<div><small>'+k+'</small><b>'+fmt(n)+'</b></div>').join('')
+$('revision').textContent='Rev '+r+' · Head '+t.ledger
+$('rows').innerHTML=['Sponsor A','Sponsor B','Sponsor C','Student'].map((k,i)=>{
+ const n=t.balances[i],diff=n-1200
+ return '<tr><td>'+k+'</td><td>'+fmt(n)+'</td><td>'+(t.stakes[i]??'—')+'</td><td>'+(diff>0?'+':'')+fmt(diff)+'</td></tr>'
+}).join('')
+$('clock').textContent=remaining===null?'Ledger time unavailable':remaining>0?remaining+'s to maturity · ledger time':'Maturity reached'
+let view=!v?['','Grant paid in full','The student received 1,000 test XLM. No collateral remains. Restart the server to run a new session.','Settled ✓']:
+ remaining===null?['','Check ledger time','Refresh the chain state before continuing.','Waiting']:
+ remaining<=0?['claim','Claim is open','The student can now sign for the full 1,000. The swap window has closed.','Claim 1,000 →']:
+ r===2?['','A has fully exited','B and C now cover the entire grant. Claim unlocks when the testnet ledger reaches maturity.','Waiting for maturity…']:
+ r===1?['c','B covered 600','A has recovered 600. A and C can now authorize the last 400.','Replace 400 with C →']:
+ d.rejected?['b','Early exit rejected','Testnet simulation rejected self-replacement. No transaction was submitted. A and B must both sign the swap.','Replace 600 with B →']:
+ ['exit','A needs an early exit','There is no withdrawal function. Try replacing A with itself in a live RPC simulation.','Try early exit →']
+;[action,$('title').textContent,$('copy').textContent,$('next').textContent]=view
+waiting=!!v && (remaining===null||remaining>0)
+$('next').disabled=!action||pending||!!d.error
+}
+async function send(path){
+ if(busy)return
+ busy=true
+ $('next').disabled=$('sync').disabled=true
+ $('activity').textContent=path==='time'?'':path==='create'?'Funding accounts and confirming three transactions…':'Checking Stellar testnet…'
+ try{
+ const res=await fetch('/'+path,{method:'POST',headers:{'X-Backstop':'testnet'}})
+ const data=await res.json()
+ $('activity').textContent=data.error?'Request failed ('+data.error+'). Check receipts and read chain before retrying.':''
+ show(data)
+ if(data.error){waiting=false;$('verified').textContent='Last snapshot'}
+ }catch{
+ waiting=false;$('activity').textContent='Runner unavailable. Reload to reconnect.'
+ }finally{busy=false}
+}
+$('next').onclick=()=>send(action)
+$('sync').onclick=()=>send('refresh')
+send('status')
+setInterval(()=>{if(waiting&&!busy)send('time')},4000)
+</script></html>

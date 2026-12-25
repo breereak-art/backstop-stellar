@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BACKSTOP 2.0 • Collapse Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f5ef;color:#132e28;font:16px/1.45 system-ui,sans-serif;max-width:1140px;padding:0 4% 40px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #ccd6cc;font-weight:850;letter-spacing:-.04em;font-size:21px}
+.logo{display:inline-block;background:repeating-linear-gradient(90deg,#13755b 0 6px,transparent 6px 9px);width:25px;height:20px;transform:skew(-18deg);vertical-align:middle;margin-right:10px}
+small,label,footer,.badge{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.badge{color:#196348;background:#dcebdd;padding:6px 12px;border-radius:20px}
+h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.065em;margin:28px 0 0;line-height:1.1}
+p{margin:10px 0 22px;color:#496059}
+button,a{font:inherit;color:inherit;cursor:pointer;font-weight:650}
+button{border:0;border-radius:10px;padding:12px 16px;background:transparent;font-size:14px}
+button:hover{box-shadow:inset 0 0 0 2px #629886}
+button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #00251812}
+nav{justify-content:start;background:#e4e8de;padding:4px;width:fit-content;border-radius:13px;gap:2px}
+main{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:16px 0}
+article,section{padding:26px;border-radius:20px;background:white;border:1px solid #dce2da;min-width:0}
+article{background:#0d352e;color:white;display:flex;flex-direction:column;justify-content:space-between}
+article small{color:#b3cdc5}
+strong{font-size:clamp(42px,6vw,75px);letter-spacing:-.065em;font-weight:600}
+#bar{display:flex;height:68px;border-radius:10px;overflow:hidden;margin:10px 0;background:#164b40}
+#bar i{transition:width .4s;box-shadow:inset 0 0 0 1px #143e331a;background-image:repeating-linear-gradient(115deg,transparent 0 8px,#143e3314 8px 10px)}
+#key{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
+#metrics{margin-top:24px;padding-top:18px;border-top:1px solid #42625a;display:flex;justify-content:space-between}
+#metrics b{display:block;font-size:23px}
+h2{letter-spacing:-.04em;font-size:25px;margin:12px 0 0}
+#story{display:flex;flex-direction:column}
+#story p{min-height:76px;font-size:15px}
+#next{background:#c5f56b;flex:1}
+#actions{margin-top:auto}
+#steps{display:flex;gap:6px;margin-bottom:14px}
+#steps button{background:#e2e7de;flex:1;padding:4px}
+#steps .on{background:#138567}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 0;border-bottom:1px solid #ebeee8}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:#65786f}
+footer{padding:16px 0;color:#44695d;flex-wrap:wrap}
+details{font-size:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:740px){main{grid-template-columns:1fr}article,section{padding:18px}header{font-size:17px}.badge,small{font-size:10px}button{padding:11px;font-size:13px}#bar{height:42px}#metrics b{font-size:20px}#story p{min-height:0}#metrics{margin-top:15px}}
+</style>
+<header><div><i class="logo"></i>BACKSTOP <small>2.0</small></div><span class="badge">● Local Wasm replay</span></header>
+<h1>Collapse Simulator</h1>
+<p>A sponsor needs out. Can a student still count on a $1,000 tuition grant?</p>
+<nav><button id="handoff">Sponsor handoff</button><button id="gift">With a contribution</button></nav>
+<main>
+<article><div class="row"><small>Paid + secured</small><small id="check"></small></div>
+<strong id="total"></strong>
+<div id="bar"><i></i><i></i><i></i><i></i></div><div id="key"></div>
+<div id="metrics"></div></article>
+<section id="story" aria-live="polite">
+<div class="row"><small id="count"></small><button id="reset">↺ Restart</button></div>
+<div id="steps"></div>
+<h2 id="headline"></h2><p id="copy"></p>
+<div class="row" id="actions"><button id="back">← Back</button><button id="next"></button></div>
+</section></main>
+<section><div class="row"><b>Account balances</b><small>Mock USD · 7 decimals</small></div>
+<table><thead><tr><th>Account</th><th>Available</th><th>Locked</th><th>Δ wallet</th></tr></thead><tbody id="accounts"></tbody></table>
+<div style="margin-top:12px;font-size:13px" id="audit"></div></section>
+<footer><span>Verified on Stellar testnet · 24 Dec 2026 · 1,000 test XLM claimed</span><a href="proof/testnet.txt">Testnet receipts ↗</a></footer>
+<details><summary>What does this verify?</summary>
+<p>Each step reads a snapshot from a local Soroban Wasm test with synthetic accounts and mocked signatures. No wallet is connected. The rejected exit tries to replace A with itself. No withdrawal function exists. Each genuine replacement requires both sponsors. Contributions go straight to the student, who alone can claim any remainder at maturity.</p>
+<p>Stellar testnet · 24 Dec 2026. The separate test XLM run confirmed a 1,000 lock, 600 and 400 replacements, and a 1,000 claim at ledger 6425126. A second contract settled 250 through a contribution. <a href="proof/transactions.json">Inspect eight RPC records</a>.</p></details>
+<script>
+const traces=/*DATA*/{"handoff": [[0, 10000000000, 10000000000, 10000000000, 0, 10000000000, 10000000000, 0, 0, 0], [0, 10000000000, 10000000000, 10000000000, 0, 10000000000, 10000000000, 0, 0, 0], [6000000000, 4000000000, 10000000000, 10000000000, 0, 10000000000, 4000000000, 6000000000, 0, 1], [10000000000, 4000000000, 6000000000, 10000000000, 0, 10000000000, 0, 6000000000, 4000000000, 2], [10000000000, 4000000000, 6000000000, 10000000000, 10000000000, 0, 0, 0, 0, 3]], "contribution": [[0, 10000000000, 10000000000, 10000000000, 0, 10000000000, 10000000000, 0, 0, 0], [2500000000, 10000000000, 10000000000, 7500000000, 2500000000, 7500000000, 7500000000, 0, 0, 1], [8500000000, 4000000000, 10000000000, 7500000000, 2500000000, 7500000000, 1500000000, 6000000000, 0, 2], [10000000000, 4000000000, 8500000000, 7500000000, 2500000000, 7500000000, 0, 6000000000, 1500000000, 3], [10000000000, 4000000000, 8500000000, 7500000000, 10000000000, 0, 0, 0, 0, 4]]}/*END*/;
+const el=id=>document.getElementById(id), money=n=>'$'+(n/10000000).toLocaleString('en-US'), colors=['#c5f56b','#6adcc9','#bdb0ff','#ffc878'];
+let g=false,s=0;
+function show(step){
+s=step;
+const rows=g?traces.contribution:traces.handoff;
+const r=rows[s],last=rows[s-1]||r;
+const [a,b,c,d,p,v,x,y,z,rev]=r, covered=p+v;
+if(!r.every(Number.isSafeInteger)||covered!==1e10||v!==x+y+z||a+b+c+d+covered!==4e10)throw Error('Balance mismatch');
+el('handoff').setAttribute('aria-pressed',!g);el('gift').setAttribute('aria-pressed',g);
+el('check').textContent=s===4?'✓ Settled':'✓ 100% covered';
+el('total').textContent=money(covered);
+el('key').innerHTML=[x,y,z,p].map((n,i)=>{
+const bar=el('bar').children[i];bar.style.width=n/1e8+'%';bar.style.backgroundColor=colors[i];
+return n?'<span style="color:'+colors[i]+'">● '+['A','B','C','Paid'][i]+' '+money(n)+'</span>':''}).join('');
+el('metrics').innerHTML=[['Escrow',v],['Paid',p],['Still due',1e10-p]].map(([l,n])=>'<div><small>'+l+'</small><b>'+money(n)+'</b></div>').join('');
+el('count').textContent='Step 0'+(s+1)+' / 05';
+el('steps').replaceChildren(...rows.map((_,i)=>{let btn=document.createElement('button');btn.className=i<=s?'on':'';btn.setAttribute('aria-label','Step '+(i+1));btn.onclick=()=>show(i);return btn}));
+const [title,body,next]=[
+['A backs the full grant','Sponsor A locks $1,000. The student accepts the amount and deadline. Now A needs that money back.',g?'Contribute $250 →':'Try an early exit →'],
+g?['$250 reaches the student','The donor pays the student directly. The contract returns $250 to A in the same transaction. Only $750 remains due.','B takes $600 →']:['Exit rejected','A cannot replace itself. Without fresh collateral, every dollar stays locked. An early claim also fails.','B takes $600 →'],
+['B takes on $600','A and B authorize the swap. B deposits $600 before A gets $600 back. The student’s coverage holds steady.','C takes '+money(x)+' →'],
+['A is fully released','C covers the last '+money(z)+' of A’s stake. A has all $1,000 back. The student can claim '+money(v)+' at maturity.','Advance & claim →'],
+['Grant paid in full','The student claimed '+money(last[5])+(g?' after receiving $250 earlier.':'.')+' No collateral remains. A second payout is impossible.',g?'Replay handoff →':'Try a contribution →']
+][s];
+el('headline').textContent=title;el('copy').textContent=body;el('next').textContent=next;el('back').disabled=!s;
+el('accounts').innerHTML=['Sponsor A','Sponsor B','Sponsor C','Donor','Student'].map((name,i)=>{
+let diff=r[i]-last[i];return '<tr><td>'+name+'</td><td>'+money(r[i])+'</td><td>'+(i<3?money(r[i+6]):'—')+'</td><td>'+(diff?(diff>0?'+':'−')+money(Math.abs(diff)):'—')+'</td></tr>'}).join('');
+el('audit').textContent='✓ Wallets '+money(a+b+c+d+p)+' + escrow '+money(v)+' = $4,000 conserved · Revision '+rev;
+}
+function mode(value){g=value;show(0)}
+el('handoff').onclick=()=>mode(false);el('gift').onclick=()=>mode(true);
+el('next').onclick=()=>s===4?mode(!g):show(s+1);el('back').onclick=()=>show(s-1);el('reset').onclick=()=>show(0);show(0);
+</script></html>
