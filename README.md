@@ -1,4 +1,8 @@
 # BACKSTOP 2.0
+
+**[Try the interactive demo](https://breereak-art.github.io/backstop-stellar/)** · **[Watch the 68-second launch film](https://breereak-art.github.io/backstop-stellar/BACKSTOP-Launch.mp4)**
+
+The public browser demo replays the confirmed December 24 Stellar testnet handoff. No wallet, install, or new transactions required. For fresh testnet transactions, use the local runner below.
 ## The scholarship that survives a sponsor swap.
 
 A scholarship sponsor needs its cash back. A replacement can fund the same obligation without interrupting the student's entitlement. Soroban takes the incoming deposit and returns the outgoing sponsor's share atomically. The grant amount and deadline stay fixed.
