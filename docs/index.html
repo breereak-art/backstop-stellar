@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BACKSTOP 2.0 · Scholarship handoff</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5ed;color:#0b342c;font:17px/1.45 system-ui,sans-serif}
+body>div{max-width:1180px;margin:auto;padding:0 24px 40px}
+header,.line,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0;border-bottom:1px solid #cbd4c8}
+.logo{font-weight:900;font-size:22px;letter-spacing:-1px}
+.logo:before{content:'';display:inline-block;width:27px;height:19px;transform:skew(-18deg);background:repeating-linear-gradient(90deg,#107b58 0 6px,transparent 6px 9px);margin-right:10px}
+small,.tag,th{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+.tag{background:#d9ebdb;padding:7px 12px;border-radius:20px}
+a,button,summary{color:inherit;font:inherit;font-weight:650;cursor:pointer}
+button{padding:12px 18px;border:none;background:#e5ecdf;border-radius:12px}
+button:hover,a:hover,summary:hover{filter:brightness(.9);text-decoration:underline}
+h1{font-size:clamp(35px,3.55vw,47px);letter-spacing:-.058em;line-height:1.05;margin:26px 0 14px}
+p{margin:8px 0 18px;color:#435e55}
+nav{margin:20px 0 14px;gap:6px}
+nav button{flex:1;padding:11px 0;border-radius:9px;font-size:15px}
+nav [aria-current=true]{background:#123d33;color:#fff}
+main{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}
+article,section{border-radius:20px;padding:24px;background:white;min-width:0}
+article{background:#103b32;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+article small{color:#c0ddd1}
+strong{font-size:72px;letter-spacing:-4px;line-height:1.15}
+#bar{display:flex;margin:16px 0;overflow:hidden;border-radius:10px}
+#bar b{font-size:19px;white-space:nowrap;color:#103b32;text-align:center;line-height:58px;transition:width .45s ease;overflow:hidden}
+#bar b:nth-child(1){background:#c3f676}#bar b:nth-child(2){background:#6adcc9}#bar b:nth-child(3){background:#c5bcff}#bar b:nth-child(4){background:#ffc878}
+#story{display:flex;flex-direction:column}
+h2{margin:10px 0 0;letter-spacing:-.045em;font-size:30px;line-height:1.13}
+#next{background:#c3f676;width:100%;margin-top:auto}
+#accounts{margin:16px 0;padding:14px 24px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:6px 0;border-bottom:1px solid #e6ebe4}th{color:#496458}
+td:first-child,th:first-child{text-align:left}
+footer{margin-top:14px;flex-wrap:wrap;font-size:15px}
+details{margin:12px 0;overflow-wrap:anywhere}
+#proof a{display:block;margin:10px 0;font:14px monospace}
+#badge{color:#ccf694}
+#guide{border-top:1px solid #bccdc3;padding:16px 0}
+code{font-size:15px}
+@media(max-width:760px){
+body>div{padding:0 14px 25px}header{flex-wrap:wrap;padding:12px 0}.tag,small,th{font-size:11px}
+h1{margin:18px 0 10px}body{font-size:15px}
+main{grid-template-columns:1fr;gap:10px}article,section,#accounts{padding:16px}
+nav button{font-size:12px}nav{gap:3px;margin:12px 0}
+strong{font-size:54px}#bar b{line-height:45px;font-size:15px}
+#accounts{font-size:14px}h2{font-size:25px}
+}
+header .logo:before{display:none}.logo{display:flex;align-items:center;gap:9px}
+.logo img{width:41px;border-radius:12px}
+body{background:linear-gradient(120deg,#f2f5ed,#eff8f3);min-height:100vh}
+h1{font-size:clamp(32px,3.45vw,46px);margin:20px 0 12px}
+header{padding:12px 0}
+article{background:radial-gradient(circle at 90% 0,#1a5245,#103b32 65%);box-shadow:0 9px 20px #0a322410}
+article strong{font-size:clamp(50px,6vw,78px);font-variant-numeric:tabular-nums}
+nav button{transition:background .25s}#bar{margin:12px 0}
+#bar b{line-height:52px}
+#bar b:nth-child(4){background:#bff471}
+#story{box-shadow:0 4px 20px #17382209;border:1px solid #dce7de}
+#story p{font-size:16px}
+#next{background:#bcf574}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:10px}
+#numbers div{background:#fff;border-radius:14px;border:1px solid #dce7de;padding:12px 18px}
+#numbers b{display:block;font-size:25px;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#numbers small{font-size:12px}
+#numbers div:first-child{background:#dff5e8}
+#accounts{margin:12px 0}td,th{padding:4px 0}
+#accounts footer{border-top:1px solid #d7e3da;padding-top:10px;margin-top:6px}
+#proof a{background:white;padding:12px;border-radius:8px}
+#proof summary,#guide summary{padding:7px 0}
+#guide{padding:6px 0}
+#toggle{padding:6px 12px;font-size:14px;color:#104534}
+#controls{margin-top:14px}
+#controls small{text-transform:none;letter-spacing:0}
+#intro{margin-bottom:0}
+nav{margin:10px 0}
+@media(max-width:760px){
+ header .tag{order:3;width:100%;text-align:center}
+ header{gap:7px} .logo img{width:32px} h1{margin:12px 0 8px}
+ article strong{font-size:48px}#bar b{line-height:36px}
+ #numbers{gap:5px;margin:8px 0}#numbers div{padding:9px 7px}#numbers small{font-size:10px;letter-spacing:0}#numbers b{font-size:19px}
+ #story p{font-size:14px;margin:5px 0 10px}#controls{margin:8px 0}
+ #controls small{font-size:11px}#toggle{font-size:12px;white-space:nowrap}h1{font-size:28px} #label,#badge{font-size:10px;letter-spacing:0} #intro{font-size:14px}#accounts{padding:10px}
+ #accounts footer{font-size:13px}#phase{font-size:10px}#story h2{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div>
+<header><span class="logo"><img src="mark.png" alt="">BACKSTOP <small>2.0</small></span><span class="tag">Stellar testnet replay · 24 Dec 2026</span><a href="#guide" id="live">Live setup ↓</a></header>
+<h1>The scholarship that survives a sponsor swap.</h1>
+<p id="intro">A promises 1,000 test XLM for tuition. Now A needs the money back. Can the student still count on the full grant?</p>
+<div class="line" id="controls"><small>Recorded receipts · No wallet or new transactions</small><button id="toggle">Play all →</button></div><nav aria-label="Replay steps"></nav>
+<main>
+<article>
+<div class="line"><small id="label">Student coverage · test XLM</small><small id="badge"></small></div>
+<strong>1,000</strong>
+<div id="bar"><b></b><b></b><b></b><b></b></div>
+<div class="line"><span id="escrow"></span><span id="paid"></span></div>
+</article>
+<section id="story" aria-live="polite"><small id="phase"></small><h2></h2><p id="text"></p><button id="next"></button></section>
+</main>
+<div id="numbers"><div><small>A recovered</small><b></b></div><div><small>Still owed</small><b></b></div><div><small>Student paid</small><b></b></div></div>
+<section id="accounts">
+<table><thead><tr><th>Account</th><th>Wallet</th><th>Locked</th><th>Wallet Δ</th></tr></thead><tbody></tbody></table>
+<footer><span id="ledger"></span><a id="tx" target="_blank" rel="noopener">Inspect receipt ↗</a></footer>
+</section>
+<details id="proof"><summary>See the six confirmed transactions</summary></details>
+<details id="guide"><summary>Run a fresh testnet handoff</summary>
+<p>Download and extract the linked GitHub source. In the project, use Python 3.12. Run <code>python -m pip install -r requirements.txt</code> in a virtual environment, then <code>python live.py</code>. Open <code>http://127.0.0.1:8088/</code>. One local process signs for all synthetic accounts. No personal wallet is used.</p></details>
+<a target="_blank" rel="noopener" href="https://github.com/breereak-art/backstop-stellar">Source, local runner and proof archive ↗</a>
+</div>
+<script>
+const data=[{"error": null, "now": 1798149519, "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ", "accounts": ["GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O", "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT", "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA", "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"], "receipts": [{"action": "Fund accounts", "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953", "ledger": 6425170}, {"action": "Upload Wasm", "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4", "ledger": 6425171}, {"action": "Lock 1,000", "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745", "ledger": 6425172}], "rejected": false, "state": {"balances": [200, 1200, 1200, 1200, 1000], "stakes": [1000, 0, 0], "paid": 0, "revision": 0, "end": 1798149619, "ledger": 6425172}}, {"error": null, "now": 1798149519, "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ", "accounts": ["GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O", "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT", "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA", "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"], "receipts": [{"action": "Fund accounts", "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953", "ledger": 6425170}, {"action": "Upload Wasm", "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4", "ledger": 6425171}, {"action": "Lock 1,000", "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745", "ledger": 6425172}], "rejected": true, "state": {"balances": [200, 1200, 1200, 1200, 1000], "stakes": [1000, 0, 0], "paid": 0, "revision": 0, "end": 1798149619, "ledger": 6425172}}, {"error": null, "now": 1798149529, "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ", "accounts": ["GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O", "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT", "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA", "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"], "receipts": [{"action": "Fund accounts", "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953", "ledger": 6425170}, {"action": "Upload Wasm", "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4", "ledger": 6425171}, {"action": "Lock 1,000", "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745", "ledger": 6425172}, {"action": "B replaces 600", "hash": "fea45bf86fc33706b65029d59f185deb09e5efa20bb018a5cb97c6b5b1af0032", "ledger": 6425174}], "rejected": true, "state": {"balances": [800, 600, 1200, 1200, 1000], "stakes": [400, 600, 0], "paid": 0, "revision": 1, "end": 1798149619, "ledger": 6425174}}, {"error": null, "now": 1798149534, "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ", "accounts": ["GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O", "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT", "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA", "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"], "receipts": [{"action": "Fund accounts", "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953", "ledger": 6425170}, {"action": "Upload Wasm", "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4", "ledger": 6425171}, {"action": "Lock 1,000", "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745", "ledger": 6425172}, {"action": "B replaces 600", "hash": "fea45bf86fc33706b65029d59f185deb09e5efa20bb018a5cb97c6b5b1af0032", "ledger": 6425174}, {"action": "C replaces 400", "hash": "32777a316b1b1ad5abf86c49fb744c6143f7336c9aa0d054f7ae69f2cbc50bc5", "ledger": 6425175}], "rejected": true, "state": {"balances": [1200, 600, 800, 1200, 1000], "stakes": [0, 600, 400], "paid": 0, "revision": 2, "end": 1798149619, "ledger": 6425175}}, {"error": null, "now": 1798149624, "contract": "CDSJZO4ADPRV4J3M4SHKNSGWK3VSCPDSOHXFQPFN4GAGRRFUWZF5HXQQ", "accounts": ["GCWHP667IXRPHLU5DPM6QCFVTFCFXWAZLFHMMK35TAV4ES5G4OPSE22O", "GC5C2XNXGP2AG2KRYAXYFQIVNCLYAS5BLE3JVHZRTXKI674OUM36HZDT", "GBIK2Y3UWXQ5RU3CXWSXIPQ63NAYIVSAY7LXCQSL4F3FFCSMXD4NJSOA", "GCOJZ6MQ3XWM25W3GRFAXQTTDXVNVS6E3WDFD4TH4WM43LR5MQHLRYJQ"], "receipts": [{"action": "Fund accounts", "hash": "af170030b72c3da766d82fd84cfdc2688d90625c67949ce50aadb7029b5d1953", "ledger": 6425170}, {"action": "Upload Wasm", "hash": "ea226300e449b9f0cf7039c86be5f6275d210bf3fecdf93f0b26eed8d54836d4", "ledger": 6425171}, {"action": "Lock 1,000", "hash": "3b9332332fd8f4a2c8b8314ad648ab3a24a1caac0fa0995dea4e69960486b745", "ledger": 6425172}, {"action": "B replaces 600", "hash": "fea45bf86fc33706b65029d59f185deb09e5efa20bb018a5cb97c6b5b1af0032", "ledger": 6425174}, {"action": "C replaces 400", "hash": "32777a316b1b1ad5abf86c49fb744c6143f7336c9aa0d054f7ae69f2cbc50bc5", "ledger": 6425175}, {"action": "Claim", "hash": "1b9e37a5b007b43056c332621795afaec8078e43fd08b1d49f094c8bd37b7fd3", "ledger": 6425193}], "rejected": true, "state": {"balances": [1200, 600, 800, 2200, 0], "stakes": [0, 0, 0], "paid": 1000, "revision": 3, "end": 1798149619, "ledger": 6425193}}]
+const steps=[
+['01 Lock','A funds the scholarship','A locks 1,000 for the student. The contract holds the funds until maturity. A has 200 left in its wallet.','Try an early exit →'],
+['02 Exit','Early exit blocked','A tries to replace itself. Testnet simulation rejects the attempt. Nothing moves and no transaction is submitted.','B takes over 600 →'],
+['03 B +600','B takes 600 of the risk','A and B authorize the swap. B deposits 600 and A gets 600 back in the same transaction. The student stays fully covered.','C takes the final 400 →'],
+['04 C +400','A has all its money back','C locks 400 and A recovers the last 400. B and C now stand behind the same scholarship. The student’s terms never changed.','See the claim at maturity →'],
+['05 Paid','The student receives 1,000','At maturity the student account claims the grant. The wallet rises from 1,200 to 2,200. No collateral or unpaid balance remains.','↺ Replay the handoff']
+]
+const el=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US')
+const url=r=>'https://stellar.expert/explorer/testnet/tx/'+r.hash
+steps.forEach(([title],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=title
+ btn.onclick=()=>{stopPlay();show(i)}
+ el('nav').append(btn)
+})
+for(const r of data[4].receipts){
+ const a=document.createElement('a')
+ a.target='_blank';a.rel='noopener';a.href=url(r)
+ a.textContent=r.action+' · '+r.ledger+' · '+r.hash+' ↗'
+ el('#proof').append(a)
+}
+let current=0,timer
+function stopPlay(){
+ clearInterval(timer);timer=null;el('#toggle').textContent='Play all →'
+}
+el('#toggle').onclick=()=>{
+ if(timer){stopPlay();return}
+ show(0)
+ el('#toggle').textContent='Stop'
+ timer=setInterval(()=>{show(current+1);if(current===4)stopPlay()},4200)
+}
+function show(i){
+ current=i
+ const d=data[i],t=d.state,r=d.receipts.at(-1),v=t.balances[4]
+ if(v+t.paid!==1000||t.stakes.reduce((a,b)=>a+b)!==v)throw Error('Invalid snapshot')
+ el('strong').textContent=fmt(v+t.paid)
+ Array.from(el('nav').children).forEach((btn,n)=>btn.setAttribute('aria-current',n===i))
+ el('#label').textContent=(v?'Student coverage':'Student paid')+' · test XLM'
+ el('#badge').textContent=v?'✓ 100% covered':'✓ Settled'
+ ;[...t.stakes,t.paid].forEach((n,j)=>{
+ const bar=el('#bar').children[j]
+ bar.style.width=n/10+'%';bar.textContent=['A','B','C','Paid'][j]+' · '+fmt(n)
+ })
+ el('#escrow').textContent='Escrow   '+fmt(v)
+ el('#paid').textContent='Paid   '+fmt(t.paid)
+ el('#phase').textContent=i===1?'RPC simulation · rejected':'Confirmed · ledger '+r.ledger
+ el('#phase').style.color=i===1?'#a13616':'#18675a'
+ el('h2').textContent=steps[i][1];el('#text').textContent=steps[i][2]
+ el('#next').textContent=steps[i][3];el('#next').onclick=()=>{stopPlay();show((i+1)%5)}
+ const previous=data[Math.max(i-1,0)].state
+ ;[0,1,2].forEach(j=>{
+ const values=s=>[s.balances[0]-200,s.balances[4],s.paid]
+ const a=values(previous)[j],b=values(t)[j]
+ el('#numbers').children[j].lastElementChild.textContent=(a===b?'':fmt(a)+' → ')+fmt(b)
+ })
+ el('tbody').innerHTML=['Sponsor A','Sponsor B','Sponsor C','Student'].map((name,j)=>{
+ const n=t.balances[j],change=n-1200
+ return '<tr><td>'+name+'</td><td>'+fmt(n)+'</td><td>'+(j===3?'—':fmt(t.stakes[j]))+'</td><td>'+(change>0?'+':'')+fmt(change)+'</td></tr>'
+ }).join('')
+ el('#ledger').textContent=i===1?'Lock unchanged · no new receipt':'Wallets + escrow = 4,800 test XLM'
+ el('#tx').href=url(r);el('#tx').textContent=(i===1?'Original lock':r.action)+' · '+r.hash.slice(0,10)+'… ↗'
+}
+el('#live').onclick=()=>{el('#guide').open=true}
+show(0)
+</script></html>
