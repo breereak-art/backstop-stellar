@@ -1,0 +1,97 @@
+{
+  "contract": "CATAVGLCUVGBUXASMDDKX5AFDXFWUJFZQHC2A4FO2JMNLXLKMZLP2UGF",
+  "crashed_hash": "c39df98cf36fa40f46b2443ba0238cbe40e28f040e321a833fbe879f036c7e5a",
+  "before": {
+    "balances": [
+      200,
+      1200,
+      1200,
+      1200,
+      1000
+    ],
+    "stakes": [
+      1000,
+      0,
+      0
+    ],
+    "paid": 0,
+    "revision": 0,
+    "end": 1798388545,
+    "ledger": 6472948
+  },
+  "recovered": {
+    "balances": [
+      800,
+      600,
+      1200,
+      1200,
+      1000
+    ],
+    "stakes": [
+      400,
+      600,
+      0
+    ],
+    "paid": 0,
+    "revision": 1,
+    "end": 1798388545,
+    "ledger": 6472952
+  },
+  "final": {
+    "balances": [
+      1200,
+      600,
+      800,
+      2200,
+      0
+    ],
+    "stakes": [
+      0,
+      0,
+      0
+    ],
+    "paid": 1000,
+    "revision": 3,
+    "end": 1798388545,
+    "ledger": 6472979
+  },
+  "receipts": [
+    {
+      "action": "Fund accounts",
+      "hash": "9c9213da71626e6bb24582c99652a879b88cf83b312482dfca4c6e938456da79",
+      "ledger": 6472946,
+      "status": "SUCCESS"
+    },
+    {
+      "action": "Upload Wasm",
+      "hash": "c6022372023b0bf939bcb247ea2f41bc368c36f96c08f0ff417956c9193f9216",
+      "ledger": 6472947,
+      "status": "SUCCESS"
+    },
+    {
+      "action": "Lock 1,000",
+      "hash": "d516cf9f23e221f65211c7ceb23cbaf6addd712cac2a43d0863fe7dff3512cb3",
+      "ledger": 6472948,
+      "status": "SUCCESS"
+    },
+    {
+      "action": "B replaces 600",
+      "hash": "c39df98cf36fa40f46b2443ba0238cbe40e28f040e321a833fbe879f036c7e5a",
+      "ledger": 6472952,
+      "status": "SUCCESS"
+    },
+    {
+      "action": "C replaces 400",
+      "hash": "21958ff7ad5f81fa451cf45d40b52123cb41d0221e4180bef7c033b6bb565df9",
+      "ledger": 6472955,
+      "status": "SUCCESS"
+    },
+    {
+      "action": "Claim",
+      "hash": "869660206ef04120873cfb5b4d97d61df0e2fbc4eece64015b7318ad9ff89611",
+      "ledger": 6472979,
+      "status": "SUCCESS"
+    }
+  ],
+  "recovery_extra_broadcasts": 0
+}
