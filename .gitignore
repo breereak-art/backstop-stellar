@@ -2,3 +2,6 @@
 /test_snapshots/
 /.venv/
 /run.log
+
+/.backstop-session*/
+/__pycache__/

@@ -76,14 +76,17 @@ article{min-height:245px}
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
 let busy=false,action='create',waiting=false
 function show(d){
-const t=d.state,has=t.balances, pending=d.receipts.some(r=>!r.ledger)
+const t=d.state,has=t.balances, pending=d.pending
 $('ids').innerHTML=['Contract','Sponsor A','Sponsor B','Sponsor C','Student'].map((k,i)=>k+' · '+[d.contract||'Pending',...d.accounts][i]).join('<br>')
-if(d.receipts.length)$('list').innerHTML=d.receipts.map(r=>'<div>'+r.action+' · '+(r.ledger?'Confirmed in ledger '+r.ledger:'Unconfirmed')+'<br><a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/'+r.hash+'">'+r.hash+' ↗</a></div>').join('')
-$('sync').disabled=!d.contract
+if(d.receipts.length)$('list').innerHTML=d.receipts.map(r=>'<div>'+r.action+' · '+(r.status==='EXPIRED_NOT_INCLUDED'?'Expired; not included':r.status==='FAILED'?'Failed in ledger '+r.ledger:r.ledger?'Confirmed in ledger '+r.ledger:'Outcome unknown')+'<br><a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/'+r.hash+'">'+r.hash+' ↗</a></div>').join('')
+$('sync').disabled=false
+$('sync').textContent=pending?'↻ Recover original transaction':'↻ Read chain'
 waiting=false
 if(!has){
- $('next').disabled=!!d.receipts.length
- if(d.receipts.length)$('activity').textContent='Setup incomplete. Read chain if available or restart the runner for a new session.'
+ action='create'
+ $('next').disabled=pending||!!d.error
+ $('next').textContent=d.receipts.length?'Resume setup →':'Create & lock 1,000 →'
+ if(pending)$('activity').textContent='Outcome unknown. Recover the original signed transaction before continuing.'
  return
 }
 const v=t.balances[4],r=t.revision,remaining=d.now===null?null:t.end-d.now
@@ -105,7 +108,7 @@ $('rows').innerHTML=['Sponsor A','Sponsor B','Sponsor C','Student'].map((k,i)=>{
  return '<tr><td>'+k+'</td><td>'+fmt(n)+'</td><td>'+(t.stakes[i]??'—')+'</td><td>'+(diff>0?'+':'')+fmt(diff)+'</td></tr>'
 }).join('')
 $('clock').textContent=remaining===null?'Ledger time unavailable':remaining>0?remaining+'s to maturity · ledger time':'Maturity reached'
-let view=!v?['','Grant paid in full','The student received 1,000 test XLM. No collateral remains. Restart the server to run a new session.','Settled ✓']:
+let view=!v?['','Grant paid in full','The student received 1,000 test XLM. No collateral remains. Use a new session directory for a fresh run.','Settled ✓']:
  remaining===null?['','Check ledger time','Refresh the chain state before continuing.','Waiting']:
  remaining<=0?['claim','Claim is open','The student can now sign for the full 1,000. The swap window has closed.','Claim 1,000 →']:
  r===2?['','A has fully exited','B and C now cover the entire grant. Claim unlocks when the testnet ledger reaches maturity.','Waiting for maturity…']:
@@ -115,6 +118,7 @@ let view=!v?['','Grant paid in full','The student received 1,000 test XLM. No co
 ;[action,$('title').textContent,$('copy').textContent,$('next').textContent]=view
 waiting=!!v && (remaining===null||remaining>0)
 $('next').disabled=!action||pending||!!d.error
+if(pending){$('activity').textContent='Outcome unknown. Recover the original signed transaction before continuing.';$('verified').textContent='Last observed state'}
 }
 async function send(path){
  if(busy)return
@@ -124,15 +128,15 @@ async function send(path){
  try{
  const res=await fetch('/'+path,{method:'POST',headers:{'X-Backstop':'testnet'}})
  const data=await res.json()
- $('activity').textContent=data.error?'Request failed ('+data.error+'). Check receipts and read chain before retrying.':''
+ $('activity').textContent=data.error?'Request failed ('+data.error+'). Recover any unknown receipt or read chain before continuing.':''
  show(data)
  if(data.error){waiting=false;$('verified').textContent='Last snapshot'}
  }catch{
- waiting=false;$('activity').textContent='Runner unavailable. Reload to reconnect.'
+ waiting=false;$('sync').disabled=false;$('activity').textContent='Runner unavailable. Reload to reconnect.'
  }finally{busy=false}
 }
 $('next').onclick=()=>send(action)
-$('sync').onclick=()=>send('refresh')
+$('sync').onclick=()=>send($('sync').textContent.includes('Recover')?'recover':'refresh')
 send('status')
 setInterval(()=>{if(waiting&&!busy)send('time')},4000)
 </script></html>
